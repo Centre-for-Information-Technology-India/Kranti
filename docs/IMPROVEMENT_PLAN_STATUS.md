@@ -4,6 +4,8 @@ Tracks the November 2026 Kranti Improvement Plan against the code. Update this f
 
 Last checked: 27 November 2026.
 
+Owner decisions (27 November 2026): pilot in **Madhubani**, category **rural roads**, **no partner yet** (the plan says not to launch the pilot without one, so treat this as build-and-test only). Evidence will be **private**. The Grievance Officer page and moderator self-approval are **parked**. The incident report form is **paused** until a restricted review queue exists.
+
 ## Pillar 1: trust and safety (launch gate)
 
 | Item | State |
@@ -34,7 +36,7 @@ Last checked: 27 November 2026.
 
 ## Pillar 3 and 4: Civic Action Engine and follow-up
 
-All **not done**. Design for review: `docs/CIVIC_ACTION_ENGINE_MIGRATION.md`. Covers the authority directory, the filing record and reference number, complaint and RTI drafts, the 8-stage lifecycle, reminders, replies, verification, and duplicate merging.
+Schema for the authority directory, filing record and case timeline is **applied** (`authorities`, `case_filings`, `case_events`, `issues.stage`). Code and screens are **not done**. Design: `docs/CIVIC_ACTION_ENGINE_MIGRATION.md`. Covers the authority directory, the filing record and reference number, complaint and RTI drafts, the 8-stage lifecycle, reminders, replies, verification, and duplicate merging.
 
 ## Pillar 5 and 6: pilot and engineering
 

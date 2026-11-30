@@ -1,0 +1,72 @@
+{
+  "$comment": "Additive Appwrite schema for the Civic Action Engine. Design and rationale: docs/CIVIC_ACTION_ENGINE_MIGRATION.md. Apply with the Appwrite CLI. No collection or document permissions are set: only the server API key reads and writes.",
+  "database": "kranti",
+  "collections": [
+    {
+      "id": "authorities",
+      "name": "authorities",
+      "attributes": [
+        { "key": "name", "type": "string", "size": 255, "required": true },
+        { "key": "state", "type": "string", "size": 100, "required": true },
+        { "key": "district", "type": "string", "size": 100, "required": true },
+        { "key": "categories", "type": "string", "size": 500, "required": true },
+        { "key": "authority_type", "type": "string", "size": 100, "required": true },
+        { "key": "office_address", "type": "string", "size": 500, "required": false },
+        { "key": "portal_url", "type": "string", "size": 500, "required": false },
+        { "key": "channels", "type": "string", "size": 255, "required": true },
+        { "key": "officer_title", "type": "string", "size": 255, "required": false },
+        { "key": "grievance_contact", "type": "string", "size": 255, "required": false },
+        { "key": "source_url", "type": "string", "size": 500, "required": true },
+        { "key": "verified_at", "type": "datetime", "required": true },
+        { "key": "verified_by", "type": "string", "size": 128, "required": true },
+        { "key": "active", "type": "boolean", "required": true }
+      ],
+      "indexes": [
+        { "key": "authorities_place", "type": "key", "attributes": ["state", "district"] },
+        { "key": "authorities_active", "type": "key", "attributes": ["active"] }
+      ]
+    },
+    {
+      "id": "case_filings",
+      "name": "case_filings",
+      "attributes": [
+        { "key": "case_id", "type": "string", "size": 128, "required": true },
+        { "key": "case_type", "type": "string", "size": 32, "required": true },
+        { "key": "authority_id", "type": "string", "size": 128, "required": true },
+        { "key": "portal_name", "type": "string", "size": 255, "required": true },
+        { "key": "reference_number", "type": "string", "size": 128, "required": true },
+        { "key": "filed_at", "type": "datetime", "required": true },
+        { "key": "channel", "type": "string", "size": 64, "required": true },
+        { "key": "receipt_file_id", "type": "string", "size": 128, "required": false },
+        { "key": "expected_reply_by", "type": "datetime", "required": false },
+        { "key": "created_by", "type": "string", "size": 128, "required": true },
+        { "key": "created_at", "type": "datetime", "required": true }
+      ],
+      "indexes": [
+        { "key": "filings_case", "type": "key", "attributes": ["case_id"] },
+        { "key": "filings_case_reference_unique", "type": "unique", "attributes": ["case_id", "reference_number"] }
+      ]
+    },
+    {
+      "id": "case_events",
+      "name": "case_events",
+      "attributes": [
+        { "key": "case_id", "type": "string", "size": 128, "required": true },
+        { "key": "event_type", "type": "string", "size": 64, "required": true },
+        { "key": "actor_id", "type": "string", "size": 128, "required": true },
+        { "key": "actor_role", "type": "string", "size": 32, "required": true },
+        { "key": "from_stage", "type": "string", "size": 32, "required": false },
+        { "key": "to_stage", "type": "string", "size": 32, "required": false },
+        { "key": "public_note", "type": "string", "size": 1000, "required": false },
+        { "key": "private_note", "type": "string", "size": 2000, "required": false },
+        { "key": "created_at", "type": "datetime", "required": true }
+      ],
+      "indexes": [
+        { "key": "events_case_created", "type": "key", "attributes": ["case_id", "created_at"], "orders": ["ASC", "ASC"] }
+      ]
+    }
+  ],
+  "attributesOnExistingCollections": [
+    { "collection": "issues", "key": "stage", "type": "string", "size": 32, "required": false }
+  ]
+}

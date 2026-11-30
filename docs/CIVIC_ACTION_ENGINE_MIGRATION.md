@@ -1,6 +1,10 @@
 # Civic Action Engine: schema and migration design
 
-Status: **proposal for human review. Nothing here has been applied to production.**
+Status: **partly applied on 27 November 2026, with the owner's approval (live project, no staging).** Applied: `authorities`, `case_filings`, `case_events` and `issues.stage`, from `scripts/appwrite/civic-engine-schema.json`. Not created yet: `official_replies`, `case_verifications`, `takedown_requests` (takedown is parked with the Grievance Officer page).
+
+Owner decisions recorded: pilot is **Madhubani, rural roads, no partner yet**; evidence is **private**; moderator self-approval and the Grievance Officer page are **parked**.
+
+Applying the schema: the Appwrite CLI needs `--required=false` for optional attributes (it rejects a missing `--required`). Run it from a folder outside the repo, because `appwrite client --project-id` writes an `appwrite.config.json` to the current folder. The three collections have `enabled=true`, `documentSecurity=true` and no permissions, matching the existing collections.
 
 This follows the repo's required plan (`docs/DEVELOPMENT.md`) and migration checklist (`docs/DATA_MODEL.md`) for the core build in the Kranti Improvement Plan (November 2026, Pillar 3 and 4): authority directory, complaint and RTI drafts, reference-number capture, follow-up, and verified resolution.
 
