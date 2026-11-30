@@ -521,7 +521,7 @@
       },
       "moderation": {
         "title": "Moderation Policy",
-        "description": "All content is reviewed by human moderators. AI assists with flagging but humans make final decisions."
+        "description": "All content is reviewed by human moderators, and humans make every decision."
       }
     }
   },

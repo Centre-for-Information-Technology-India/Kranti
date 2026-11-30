@@ -59,7 +59,7 @@ const sections = [
     icon: Gavel,
     title: "5. Moderation & Enforcement",
     content: [
-      "All content submitted to Kranti undergoes a moderation review before becoming publicly visible. Kranti employs a hybrid moderation system combining AI-assisted flagging with human moderator review. Human moderators have final authority over all moderation decisions.",
+      "All content submitted to Kranti undergoes a moderation review before becoming publicly visible. Human moderators review submissions and make all moderation decisions. Kranti does not use AI or automated systems to approve, reject, or flag content.",
       "Moderation decisions include: Approve (content is published), Restrict (content is visible only to authenticated users), Reject (content is removed with reason provided to the submitter), and Escalate (content is referred to legal review).",
       "Users may appeal moderation decisions by contacting the Grievance Officer within 15 days of the decision. Appeals are reviewed within 15 working days as required under IT Rules 2021.",
       "Kranti reserves the right to cooperate with law enforcement agencies and provide user data when required by a valid court order or government directive under applicable Indian law.",

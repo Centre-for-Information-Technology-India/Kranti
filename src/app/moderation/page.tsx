@@ -7,7 +7,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Moderation Policy",
   description:
-    "Kranti Moderation Policy — How content is reviewed, approved, restricted, or removed. Hybrid human + AI moderation with clear appeal process. IT Rules 2021 compliant.",
+    "Kranti Moderation Policy — How content is reviewed, approved, restricted, or removed. Human moderation with a clear appeal process. IT Rules 2021 compliant.",
   path: "/moderation",
   socialDescription: "How Kranti moderates content to keep civic discourse safe, lawful, and evidence-based.",
 });
@@ -43,14 +43,14 @@ const moderationSteps = [
   },
   {
     step: "02",
-    title: "AI Pre-screening",
-    description: "Automated systems check for spam patterns, duplicate content, and obvious policy violations. High-risk content is flagged for priority human review.",
+    title: "Moderator queue",
+    description: "The submission waits in the moderator queue. Kranti does not use automated systems to approve, reject, or flag content.",
     color: "bg-amber-50 text-amber-800 dark:bg-amber-950/30 dark:text-amber-300",
   },
   {
     step: "03",
     title: "Human Review",
-    description: "A trained moderator reviews the content, evidence quality, and context. Moderators have final authority — AI flags are advisory only.",
+    description: "A moderator reviews the content, evidence quality, and context, and makes the decision.",
     color: "bg-blue-50 text-blue-800 dark:bg-blue-950/30 dark:text-blue-300",
   },
   {
@@ -106,10 +106,10 @@ export default function ModerationPage() {
           </CardHeader>
           <CardContent className="space-y-3">
             <p className="text-base leading-7 text-slate-600 dark:text-slate-300">
-              Kranti uses a hybrid moderation model: AI assists with initial screening, but <strong>human moderators make all final decisions</strong>. We moderate to protect safety and legality, not to suppress legitimate civic expression.
+              Kranti moderation is done by people: <strong>human moderators review every submission and make every decision</strong>. Kranti does not use AI or automated systems to approve, reject, or flag content. We moderate to protect safety and legality, not to suppress legitimate civic expression.
             </p>
             <p className="text-base leading-7 text-slate-600 dark:text-slate-300">
-              Our moderation is guided by three principles: <strong>Proportionality</strong> (the response matches the severity of the violation), <strong>Transparency</strong> (decisions are explained and logged publicly), and <strong>Accountability</strong> (all decisions are appealable).
+              Our moderation is guided by three principles: <strong>Proportionality</strong> (the response matches the severity of the violation), <strong>Transparency</strong> (decisions are explained to the submitter and recorded in a moderation log), and <strong>Accountability</strong> (all decisions are appealable).
             </p>
           </CardContent>
         </Card>
