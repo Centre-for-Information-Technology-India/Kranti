@@ -31,6 +31,8 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { IssueRecord } from "@/lib/content-types";
+import { maxModerationReasonLength, rejectionReasonTemplates } from "@/lib/moderation-reasons";
+import { riskTierForIssueCategory, riskTierGuidance, riskTierLabels } from "@/lib/risk-tier";
 
 interface AdminLog {
   id: string;
@@ -460,6 +462,11 @@ export default function AdminPage() {
                           {issue.category}
                         </span>
                         <div className="flex gap-1.5 items-center">
+                          {riskTierForIssueCategory(issue.category) === "B" && (
+                            <Badge variant="outline" title={riskTierLabels.B} className="text-[9px] px-1.5 py-0 h-5 border-amber-500/40 text-amber-700 dark:text-amber-300">
+                              Tier B
+                            </Badge>
+                          )}
                           {issue.evidence_count > 0 && (
                             <Badge variant="outline" className="text-[9px] px-1.5 py-0 h-5 border-slate-900/10 dark:border-white/10">
                               {issue.evidence_count} Ev.
@@ -653,6 +660,10 @@ export default function AdminPage() {
                         <p className="text-xs text-emerald-700 leading-relaxed dark:text-emerald-300">
                           Check facts, location, evidence, and privacy before changing this report. These checks require human review.
                         </p>
+                        <p className="text-xs text-emerald-800 leading-relaxed dark:text-emerald-200">
+                          <strong>{riskTierLabels[riskTierForIssueCategory(selectedIssue.category)]}.</strong>{" "}
+                          {riskTierGuidance[riskTierForIssueCategory(selectedIssue.category)]}
+                        </p>
                       </div>
                     </div>
                   </div>
@@ -812,8 +823,25 @@ export default function AdminPage() {
               </CardDescription>
             </CardHeader>
             <div className="space-y-2">
-              <label className="text-xs font-semibold uppercase tracking-wider text-slate-500">Rejection Reason</label>
+              <label htmlFor="reject-template" className="text-xs font-semibold uppercase tracking-wider text-slate-500">Start from a template (optional)</label>
+              <select
+                id="reject-template"
+                defaultValue=""
+                onChange={(e) => {
+                  const template = rejectionReasonTemplates.find((item) => item.id === e.target.value);
+                  if (template) setRejectReason(template.text);
+                }}
+                className="w-full min-h-11 p-2 rounded-2xl border border-slate-900/10 bg-white text-slate-900 focus:outline-none dark:border-white/10 dark:bg-slate-950 dark:text-slate-100 text-sm"
+              >
+                <option value="">Choose a reason...</option>
+                {rejectionReasonTemplates.map((template) => (
+                  <option key={template.id} value={template.id}>{template.label}</option>
+                ))}
+              </select>
+              <label htmlFor="reject-reason" className="text-xs font-semibold uppercase tracking-wider text-slate-500">Rejection Reason</label>
               <textarea
+                id="reject-reason"
+                maxLength={maxModerationReasonLength}
                 value={rejectReason}
                 onChange={(e) => setRejectReason(e.target.value)}
                 placeholder="e.g. Contains private citizen details violating our doxxing policy (Section 6)."
