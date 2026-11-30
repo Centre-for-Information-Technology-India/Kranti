@@ -20,8 +20,13 @@ function buildRevision(): string {
 }
 
 const revision = buildRevision();
+const buildTime = new Date().toISOString();
 
 const nextConfig: NextConfig = {
+  env: {
+    KRANTI_BUILD_REVISION: revision,
+    KRANTI_BUILD_TIME: buildTime,
+  },
   // ── non-www → www canonical redirect ─────────────────────────────────────
   // The app is hosted at www.kranti.org.in (confirmed working in GSC).
   // Redirect bare domain traffic to www so all signals consolidate on one URL.
