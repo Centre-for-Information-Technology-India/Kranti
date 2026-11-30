@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { ID } from "node-appwrite";
 
 import {
+  AppwriteRequestError,
   appwriteAuthoritiesCollectionId,
   appwriteDatabaseId,
   appwriteModerationLogsCollectionId,
@@ -94,6 +95,10 @@ export async function POST(request: Request) {
       auditEntry(access.userId, "approve", authorityId, `Authority added, not yet active: ${input.name}`),
     ]);
   } catch (error) {
+    // The unique index on state, district and name also stops two simultaneous adds.
+    if (error instanceof AppwriteRequestError && error.status === 409) {
+      return NextResponse.json({ error: "An office with this name may already exist for this district, or another change was in progress. Refresh the list and check before trying again." }, { status: 409 });
+    }
     console.error("Authority save failed:", describeAppwriteError(error));
     return NextResponse.json({ error: "Could not confirm the entry was saved. Refresh the list before trying again." }, { status: 503 });
   }

@@ -34,7 +34,8 @@ async function reviewerId(): Promise<{ userId: string | null; status: number }> 
       if (!user) throw new Error("Clerk user unavailable");
       return verifiedPrimaryEmailForAccount(user, userId);
     });
-    return { userId: role === "admin" || role === "moderator" ? userId : null, status: 403 };
+    const allowed = role === "admin" || role === "moderator";
+    return { userId: allowed ? userId : null, status: allowed ? 200 : 403 };
   } catch {
     return { userId: null, status: 503 };
   }
@@ -121,6 +122,7 @@ export async function POST(request: Request) {
       { action: "update", databaseId: appwriteDatabaseId, collectionId: appwritePetitionsCollectionId, documentId: petitionId, data: { status: newStatus } },
       { action: "create", databaseId: appwriteDatabaseId, collectionId: appwriteModerationLogsCollectionId, documentId: logId, data: logData },
     ]);
+    // From here the outcome is unknown, so a failure is not rolled back: the commit may have been applied.
     commitStarted = true;
     await finishDatabaseTransaction(transactionId, true);
   } catch (error) {

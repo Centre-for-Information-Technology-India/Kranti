@@ -4,7 +4,7 @@ Status: **partly applied on 27 November 2026, with the owner's approval (live pr
 
 Owner decisions recorded: pilot is **Madhubani, rural roads, no partner yet**; evidence is **private**; moderator self-approval and the Grievance Officer page are **parked**.
 
-Applying the schema: the Appwrite CLI needs `--required=false` for optional attributes (it rejects a missing `--required`). Run it from a folder outside the repo, because `appwrite client --project-id` writes an `appwrite.config.json` to the current folder. The three collections have `enabled=true`, `documentSecurity=true` and no permissions, matching the existing collections.
+Applying the schema: the Appwrite CLI needs `--required=false` for optional attributes (it rejects a missing `--required`). Run it from a folder outside the repo, because `appwrite client --project-id` writes an `appwrite.config.json` to the current folder. For an index on several columns, repeat `--attributes` (and `--orders`) once per column. A single flag with several values keeps only the first column without any error, so always read each index back with `get-index`. The three collections have `enabled=true`, `documentSecurity=true` and no permissions, matching the existing collections.
 
 This follows the repo's required plan (`docs/DEVELOPMENT.md`) and migration checklist (`docs/DATA_MODEL.md`) for the core build in the Kranti Improvement Plan (November 2026, Pillar 3 and 4): authority directory, complaint and RTI drafts, reference-number capture, follow-up, and verified resolution.
 
@@ -59,7 +59,7 @@ All have no permissions. `*` means required. Ids are strings up to 128 character
 
 | Collection | Fields | Indexes |
 |---|---|---|
-| `authorities` | name*, state*, district*, categories* (string, comma separated), authority_type*, office_address, portal_url, channels*, officer_title, grievance_contact, **source_url\***, **verified_at\***, verified_by*, active* | (state, district), (active) |
+| `authorities` | name*, state*, district*, categories* (string, comma separated), authority_type*, office_address, portal_url, channels*, officer_title, grievance_contact, **source_url\***, **verified_at\***, verified_by*, active* | (state, district), (active), unique (state, district, name) |
 | `case_filings` | case_id*, case_type*, authority_id*, portal_name*, reference_number*, filed_at*, channel*, receipt_file_id, expected_reply_by, created_by*, created_at* | case_id, unique (case_id, reference_number) |
 | `case_events` | case_id*, event_type*, actor_id*, actor_role*, from_stage, to_stage, public_note, private_note, created_at* | (case_id, created_at) |
 | `official_replies` | case_id*, filing_id*, received_at*, summary*, document_file_id, citizen_outcome, created_by*, created_at* | case_id |

@@ -25,6 +25,8 @@ export async function commitTransaction(operations: TransactionOperation[]): Pro
     const transaction = await createDatabaseTransaction();
     transactionId = transaction.$id;
     await stageDatabaseOperations(transactionId, operations);
+    // From here the outcome is unknown. A failed or timed-out commit may still have been applied,
+    // so it is not rolled back and the caller must report the result as unconfirmed.
     commitStarted = true;
     await finishDatabaseTransaction(transactionId, true);
   } catch (error) {

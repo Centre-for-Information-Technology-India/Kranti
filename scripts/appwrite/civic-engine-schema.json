@@ -1,5 +1,5 @@
 {
-  "$comment": "Additive Appwrite schema for the Civic Action Engine. Design and rationale: docs/CIVIC_ACTION_ENGINE_MIGRATION.md. Apply with the Appwrite CLI. No collection or document permissions are set: only the server API key reads and writes.",
+  "$comment": "Additive Appwrite schema for the Civic Action Engine. Design and rationale: docs/CIVIC_ACTION_ENGINE_MIGRATION.md. Apply with the Appwrite CLI. For an index on several columns, repeat the flag once per column (--attributes a --attributes b), and the same for --orders; one flag with several values silently keeps only the first column. Read each index back with get-index to confirm its columns. No collection or document permissions are set: only the server API key reads and writes.",
   "database": "kranti",
   "collections": [
     {
@@ -23,7 +23,8 @@
       ],
       "indexes": [
         { "key": "authorities_place", "type": "key", "attributes": ["state", "district"] },
-        { "key": "authorities_active", "type": "key", "attributes": ["active"] }
+        { "key": "authorities_active", "type": "key", "attributes": ["active"] },
+        { "key": "authorities_unique_name", "type": "unique", "attributes": ["state", "district", "name"] }
       ]
     },
     {

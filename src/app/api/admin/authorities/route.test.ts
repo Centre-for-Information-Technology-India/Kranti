@@ -13,6 +13,7 @@ test("only administrators change the directory, and every change keeps its audit
   let userId: string | null = null;
   let role = "citizen";
   let commitFails = false;
+  let commitFailStatus = 503;
   let staged: Array<{ action: string; collectionId: string; documentId: string; data: Record<string, unknown> }> = [];
   const committed: Array<{ collection: string; action: string; data: Record<string, unknown> }> = [];
   const outsideTransaction: string[] = [];
@@ -33,7 +34,7 @@ test("only administrators change the directory, and every change keeps its audit
       }
       if (path.endsWith("/databases/transactions/synthetic-transaction") && init?.method === "PATCH") {
         const body = JSON.parse(String(init?.body)) as { commit?: boolean };
-        if (body.commit && commitFails) return Response.json({ message: "Synthetic commit outage" }, { status: 503 });
+        if (body.commit && commitFails) return Response.json({ message: "Synthetic commit outage" }, { status: commitFailStatus });
         if (body.commit) {
           for (const operation of staged) {
             committed.push({ collection: operation.collectionId, action: operation.action, data: operation.data });
@@ -93,6 +94,11 @@ test("only administrators change the directory, and every change keeps its audit
     commitFails = true;
     assert.equal((await post(valid)).status, 503);
     assert.equal(committed.length, 0);
+    // A simultaneous duplicate is stopped by the unique index and reported as a conflict.
+    commitFailStatus = 409;
+    assert.equal((await post(valid)).status, 409);
+    assert.equal(committed.length, 0);
+    commitFailStatus = 503;
     commitFails = false;
 
     // A good entry is saved inactive, with its audit record, in one transaction.
