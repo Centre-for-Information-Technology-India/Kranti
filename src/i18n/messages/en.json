@@ -606,6 +606,12 @@
     "tryAgain": "Please try again",
     "goHome": "Go to Home"
   },
+  "reportPaused": {
+    "title": "Incident reports are paused",
+    "description": "Kranti is building a safe, restricted review process for reports of hate incidents, discrimination and violence. This form stays closed until that process exists, so no sensitive report is collected without a reviewer. If you or someone else is in immediate danger, call 112.",
+    "raiseIssue": "Raise a civic issue",
+    "readGuides": "Read the citizen guides"
+  },
   "reportForm": {
     "badge": "Incident Report",
     "headline": "Document a serious incident safely.",

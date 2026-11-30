@@ -16,10 +16,11 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { incidentReportsEnabled } from "@/lib/incident-reports";
 
 type ContentType = "issue" | "petition" | "report" | "campaign";
 
-const contentTypes = [
+const allContentTypes = [
   {
     id: "issue" as ContentType,
     icon: FileText,
@@ -58,6 +59,9 @@ const contentTypes = [
     route: "/campaign/new",
   },
 ];
+
+// Incident reports stay hidden until a restricted review queue exists.
+const contentTypes = allContentTypes.filter((type) => type.id !== "report" || incidentReportsEnabled());
 
 export default function CreatePage() {
   const router = useRouter();

@@ -20,7 +20,7 @@ Last checked: 27 November 2026.
 | Location fuzzing for public pins | Not done. Production `issues` has no coordinates attribute; check where coordinates are stored first |
 | Original evidence private, public redacted copy only | Not done. The `evidence-files` bucket is disabled. See the design doc |
 | Right of reply, report-a-post, rate limits | Not done |
-| Incident report (Tier C) review queue | Not done. Reports are saved but nothing in the app can read them |
+| Incident report (Tier C) review queue | Not done. The form, create-page card and `POST /api/reports` are paused (flag `NEXT_PUBLIC_KRANTI_INCIDENT_REPORTS_ENABLED`, off by default) until a restricted review queue exists |
 
 ## Pillar 2: legal alignment
 

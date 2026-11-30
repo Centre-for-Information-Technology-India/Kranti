@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
+// These tests cover the report save path, which is paused by default.
+process.env.NEXT_PUBLIC_KRANTI_INCIDENT_REPORTS_ENABLED = "true";
+
 test("incident creation gives account retry guidance if authentication throws before any write", async () => {
   const originalFetch = globalThis.fetch;
   const clerkPath = require.resolve("@clerk/nextjs/server");

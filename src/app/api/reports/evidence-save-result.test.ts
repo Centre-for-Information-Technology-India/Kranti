@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
+// These tests cover the report save path, which is paused by default.
+process.env.NEXT_PUBLIC_KRANTI_INCIDENT_REPORTS_ENABLED = "true";
+
 test("incident save reports missing evidence without hiding the saved report", async () => {
   const originalFetch = globalThis.fetch;
   const originalKey = process.env.APPWRITE_API_KEY;
