@@ -17,6 +17,7 @@ import {
 import { buildReportSlug, reportEvidenceSchema, reportSubmissionSchema } from "@/lib/report-form";
 import { detectEvidenceType } from "@/lib/evidence";
 import { readJsonWithLimit, RequestBodyTooLargeError } from "@/lib/limited-json";
+import { incidentReportsEnabled, incidentReportsPausedMessage } from "@/lib/incident-reports";
 
 export const runtime = "nodejs";
 
@@ -25,6 +26,10 @@ function safeFileId(seed: string) {
 }
 
 export async function POST(request: Request) {
+  // Paused before auth, body parsing, storage or any write, so nothing sensitive is saved.
+  if (!incidentReportsEnabled()) {
+    return NextResponse.json({ error: incidentReportsPausedMessage }, { status: 503 });
+  }
   try {
     return await createReport(request);
   } catch (error) {

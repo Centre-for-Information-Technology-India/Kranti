@@ -23,6 +23,9 @@ export const appwriteEvidenceCollectionId = process.env.APPWRITE_EVIDENCE_COLLEC
 export const appwriteSupportsCollectionId = process.env.APPWRITE_SUPPORTS_COLLECTION_ID ?? "supports";
 export const appwriteCommentsCollectionId = process.env.APPWRITE_COMMENTS_COLLECTION_ID ?? "comments";
 export const appwriteModerationLogsCollectionId = process.env.APPWRITE_MODERATION_LOGS_COLLECTION_ID ?? "moderation_logs";
+export const appwriteAuthoritiesCollectionId = process.env.APPWRITE_AUTHORITIES_COLLECTION_ID ?? "authorities";
+export const appwriteCaseFilingsCollectionId = process.env.APPWRITE_CASE_FILINGS_COLLECTION_ID ?? "case_filings";
+export const appwriteCaseEventsCollectionId = process.env.APPWRITE_CASE_EVENTS_COLLECTION_ID ?? "case_events";
 export const appwriteStorageBucketId = process.env.APPWRITE_STORAGE_BUCKET_ID ?? "evidence-files";
 
 function requireApiKey() {
